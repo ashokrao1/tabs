@@ -40,7 +40,7 @@ label {
 }
 /* :checked */
 input:checked ~ .tab-content {
-  max-height: 10em;
+  max-height: 30em;
 }
 /* Icon */
 label::before {
