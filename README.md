@@ -1,54 +1,48 @@
-Reusable Tab control
+# Tabs — reusable tab control
 
-DEMO links below: 
-https://jsbin.com/hefeyulili
-https://jsbin.com/hefeyulili/4/edit?html,css,js,output
+A small reusable tab UI control in plain JavaScript + CSS, originally built as a job interview assignment. JS module pattern; the constructor takes the DOM id where tabs are placed plus the tab data (title and content).
 
+Old JSBin demos: https://jsbin.com/hefeyulili and https://jsbin.com/hefeyulili/4/edit?html,css,js,output
 
-1. JS Module pattern used
-2. contructor takes DOM Id where tabs to be plcaed and the content (title and content)
-3. Todo
-	public methods: addTab, removeTab
-	event handlers: onOpen, onClose
+## Live demo (GitHub Pages)
 
+Demo URL after Pages is enabled: https://ashokrao1.github.io/tabs/
 
-Usage:
+A `gh-pages` branch is already prepared. To switch Pages on (one-time, repo owner):
+Settings -> Pages -> Deploy from a branch -> `gh-pages` / `/ (root)` -> Save.
+Settings link: https://github.com/ashokrao1/tabs/settings/pages
 
-1. include tabs.js and tabs.css
-2. instantiate tabs as below 
+## Run / test
 
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Usage
+
+Include `tabs.js` and `tabs.css`, then instantiate:
+
+```js
 var tabs = new Tabs({
-domId : "test",
-data: [{title: "hotels in newyork", content:hotelList },{title: "hotels in UK", content:hotelList },{title: "hotels iangalore", content:hotelList }]
+  domId: "test",
+  data: [
+    { title: "Hotels in New York", content: hotelList },
+    { title: "Hotels in UK", content: hotelList },
+    { title: "Hotels in Bangalore", content: hotelList }
+  ]
 });
+```
 
+`hotelList` in the demo is an HTML string with a sample hotel list.
 
-var tabs1 = new Tabs({
-domId : "test1",
-data: [{title: "hotels in newyork", content:hotelList },{title: "hotels in UK", content:hotelList },{title: "hotels iangalore", content:hotelList }]
-});
+## Security fixes (Dec 2026)
 
-var tabs = new Tabs({
-domId : "test2",
-data: [{title: "hotels in newyork", content:hotelList },{title: "hotels in UK", content:hotelList },{title: "hotels iangalore", content:hotelList }]
-});
+- Tab titles are escaped before being inserted with `innerHTML` (XSS fix).
+- JSBin demo links updated to HTTPS.
 
-var hotelList = `<ul class="hotel-list">
-            <li> 
-                <span class='left'>The May Fair</span>
-                <span class='right'>From <strike>£232</strike> <span class='price'>£192<span> 4<span class='star'>&#9733;<span> </span>
-            </li><li > 
-                <span class='left'>Grand Plaza Serviced Apartments</span>
-                <span class='right'>From <span class='price'>£78</span> 3<span class='star'>&#9733;<span> </span>
-            </li><li > 
-                <span class='left'>Lancaster Gate Hotel</span>
-                <span class='right'>From <strike>£68</strike> <span class='price'>£64</span> 5<span class='star'>&#9733;<span> </span>
-            </li><li > 
-                <span class='left'>Radisson Edwardian Grafton Hotel</span>
-                <span class='right'>From <span class='price'>£102</span> 2<span class='star'>&#9733;<span> </span>
-            </li><li > 
-                <span class='left'>The Rembrandt</span>
-                <span class='right'>From <strike> £150</strike> <span class='price'>£122</span> 3<span class='star'>&#9733;<span> </span>
-            </li>
-        </ul>`;
+## Limitations / TODO from the original
 
+- Public methods `addTab` / `removeTab` and event handlers `onOpen` / `onClose` were planned but not implemented.
+- Tab *content* is inserted as HTML by design (demo markup) — only pass trusted content.
