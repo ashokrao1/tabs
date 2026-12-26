@@ -1,8 +1,8 @@
 Reusable Tab control
 
 DEMO links below: 
-http://jsbin.com/hefeyulili
-http://jsbin.com/hefeyulili/4/edit?html,css,js,output
+https://jsbin.com/hefeyulili
+https://jsbin.com/hefeyulili/4/edit?html,css,js,output
 
 
 1. JS Module pattern used

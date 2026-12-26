@@ -43,7 +43,8 @@
 
     }
 
-    //private 
+    //private
+    function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
     function init(){
         console.log(this.data)
@@ -60,7 +61,7 @@
             $temp = null;
             $temp = _getItemTemplate();
             $temp = $temp.replace(new RegExp('{{ID}}', 'g'), _that.suffix + "-" + i);
-            $temp = $temp.replace(new RegExp('{{TITLE}}', 'g'), this.data[i].title);
+            $temp = $temp.replace(new RegExp('{{TITLE}}', 'g'), escapeHtml(this.data[i].title));
             $temp = $temp.replace(new RegExp('{{CONTENT}}', 'g'), this.data[i].content);
             this.$list.push($temp);
         }
