@@ -12,8 +12,7 @@
 
         this.$tabs = null;
         this.$list = [];
-        this.data = data;
-        console.log(this.data)
+        this.data = Array.isArray(data) ? data : [];
         this.suffix = Math.floor((Math.random() * 1000) + 1);
           init.call(this);
       /*
@@ -32,50 +31,52 @@
     }
     //public
     Tabs.prototype.addTab = function(item){
-        
+        if(item){ this.data.push(item); setTabs.call(this); }
     }
 
     Tabs.prototype.removeTab = function(index){
-
+        if(index >= 0 && index < this.data.length){ this.data.splice(index, 1); setTabs.call(this); }
     }
 
     Tabs.prototype.setTabs = function(items){
-
+        this.data = Array.isArray(items) ? items : [];
+        setTabs.call(this);
     }
 
     //private
     function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
     function init(){
-        console.log(this.data)
         this.$tabs = document.createElement("div");
         this.$tabs.className = "container";
         setTabs.call(this);
     }
 
     function setTabs(){
-        console.log(this.data);
         var _that = this, $temp = null, $html = "";
         this.$list = [];
         for(var i=0, len=this.data.length; i<len; i ++){
             $temp = null;
-            $temp = _getItemTemplate();
+            $temp = _getItemTemplate(i === 0);
             $temp = $temp.replace(new RegExp('{{ID}}', 'g'), _that.suffix + "-" + i);
             $temp = $temp.replace(new RegExp('{{TITLE}}', 'g'), escapeHtml(this.data[i].title));
-            $temp = $temp.replace(new RegExp('{{CONTENT}}', 'g'), this.data[i].content);
+            $temp = $temp.replace(new RegExp('{{CONTENT}}', 'g'), function(){ return _that.data[i].content || ""; });
             this.$list.push($temp);
         }
 
         $html = this.$list.join("");
         this.$tabs.innerHTML = $html;
         //document.getElementById(this.domId).innerHTML = $html
-        document.getElementById(this.domId).append(this.$tabs)
+        var host = document.getElementById(this.domId);
+        if(!host){ throw new Error("Tabs: no element with id " + this.domId); }
+        host.innerHTML = "";
+        host.append(this.$tabs);
 
     }
 
-    function _getItemTemplate(){
+    function _getItemTemplate(open){
         var template = '<div class="tab">'
-            + '<input id="{{ID}}" type="checkbox" name="tabs">'
+            + '<input id="{{ID}}" type="checkbox" name="tabs"' + (open ? ' checked' : '') + '>'
             + '<label for="{{ID}}">{{TITLE}}</label>'
             + '<div class="tab-content">'
             + '{{CONTENT}}'
