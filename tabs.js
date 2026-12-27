@@ -13,7 +13,8 @@
         this.$tabs = null;
         this.$list = [];
         this.data = Array.isArray(data) ? data : [];
-        this.suffix = Math.floor((Math.random() * 1000) + 1);
+        Tabs._nextId = (Tabs._nextId || 0) + 1;
+        this.suffix = Tabs._nextId;
           init.call(this);
       /*
             [{
@@ -35,7 +36,7 @@
     }
 
     Tabs.prototype.removeTab = function(index){
-        if(index >= 0 && index < this.data.length){ this.data.splice(index, 1); setTabs.call(this); }
+        if(Number.isInteger(index) && index >= 0 && index < this.data.length){ this.data.splice(index, 1); setTabs.call(this); }
     }
 
     Tabs.prototype.setTabs = function(items){
@@ -58,9 +59,10 @@
         for(var i=0, len=this.data.length; i<len; i ++){
             $temp = null;
             $temp = _getItemTemplate(i === 0);
-            $temp = $temp.replace(new RegExp('{{ID}}', 'g'), _that.suffix + "-" + i);
-            $temp = $temp.replace(new RegExp('{{TITLE}}', 'g'), escapeHtml(this.data[i].title));
-            $temp = $temp.replace(new RegExp('{{CONTENT}}', 'g'), function(){ return _that.data[i].content || ""; });
+            var item = this.data[i] || {};
+            // Single-pass fill so title/content containing {{...}} or $ patterns cannot corrupt the template.
+            var values = { ID: _that.suffix + "-" + i, TITLE: escapeHtml(item.title), CONTENT: item.content || "" };
+            $temp = $temp.replace(/\{\{(ID|TITLE|CONTENT)\}\}/g, function(m, key){ return values[key]; });
             this.$list.push($temp);
         }
 
